@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LittleDrops Invoice</title>
+
+<!-- POPPINS FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* A4 PAGE SETUP */
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+/* BRAND COLORS */
+:root {
+    --pink: #e84b7a;
+    --blue: #2aa7df;
+    --dark: #2b2b2b;
+    --light-bg: #fdf4f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #eaeaea;
+    color: var(--dark);
+}
+
+/* MAIN CONTAINER */
+.invoice {
+    width: 100%;
+    max-width: 210mm;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* HEADER */
+.header-bar {
+    height: 10px;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+}
+
+.logo-box img {
+    max-height: 65px;
+}
+
+.invoice-title {
+    text-align: right;
+}
+
+.invoice-title h1 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--pink);
+    letter-spacing: 2px;
+}
+
+.invoice-title span {
+    font-size: 13px;
+    color: #555;
+}
+
+/* INFO SECTION */
+.info {
+    display: flex;
+    gap: 20px;
+    padding: 0 25px 20px;
+}
+
+.card {
+    flex: 1;
+    background: var(--light-bg);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.card strong {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    background: transparent;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 6px;
+    padding: 4px 2px;
+    font-size: 12.5px;
+}
+
+/* TABLE */
+table {
+    width: calc(100% - 50px);
+    margin: 0 25px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+th {
+    background: var(--blue);
+    color: white;
+    padding: 10px;
+    font-weight: 500;
+}
+
+td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+td input {
+    text-align: center;
+}
+
+/* ACTIONS */
+.actions {
+    padding: 18px 25px;
+}
+
+button {
+    padding: 7px 14px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* TOTALS */
+.totals {
+    width: 320px;
+    margin: 15px 25px 0 auto;
+    background: var(--light-bg);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.totals div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.totals strong {
+    font-size: 15px;
+}
+
+/* UPI PAYMENT */
+.upi-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f5, #eef8ff);
+    border-left: 5px solid var(--pink);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 22px 25px;
+    font-size: 13px;
+}
+
+.upi-box img {
+    height: 115px;
+    width: 115px;
+    background: white;
+    border-radius: 8px;
+    padding: 6px;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(90deg, #fff0f5, #eef8ff);
+    padding: 14px 25px;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* PRINT */
+@media print {
+    body {
+        background: white;
+    }
+    .actions {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <div class="header-bar"></div>
+
+    <div class="header">
+        <div class="logo-box">
+            <img src="Asset 1.png" alt="LittleDrops Logo">
+        </div>
+        <div class="invoice-title">
+            <h1>INVOICE</h1>
+            <span>Invoice No: <input placeholder="LD-001"></span><br>
+            <span>Date: <input type="date"></span>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="card">
+            <strong>From</strong>
+            <input placeholder="LittleDrops">
+            <textarea placeholder="Address"></textarea>
+            <input placeholder="GSTIN">
+        </div>
+
+        <div class="card">
+            <strong>Bill To</strong>
+            <input placeholder="Customer Name">
+            <textarea placeholder="Customer Address"></textarea>
+            <input placeholder="Phone / Email">
+        </div>
+    </div>
+
+    <table id="invoiceTable">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input></td>
+                <td><input type="number" value="1" oninput="calculate()"></td>
+                <td><input type="number" value="0" oninput="calculate()"></td>
+                <td class="amount">0.00</td>
+                <td><button onclick="removeRow(this)">✖</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <button onclick="addRow()">➕ Add Item</button>
+        <button onclick="window.print()">🖨 Save as PDF</button>
+    </div>
+
+    <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal">0.00</span></div>
+        <div>
+            <span>Tax (%)</span>
+            <input type="number" id="tax" value="0" oninput="calculate()" style="width:60px">
+        </div>
+        <div><strong>Grand Total</strong><strong id="grand">0.00</strong></div>
+    </div>
+
+    <div class="upi-box">
+        <div>
+            <strong style="color:var(--pink)">Scan & Pay (UPI)</strong><br>
+            UPI ID: <span id="upiIdText"></span><br>
+            Name: <span id="upiNameText"></span>
+        </div>
+        <img id="upiQR">
+    </div>
+
+    <div class="footer">
+        <div>Thank you for choosing LittleDrops 💧</div>
+        <div>Authorized Signature</div>
+    </div>
+
+</div>
+
+<script>
+const UPI_ID = "cmbasith786@okaxis"; // CHANGE THIS
+const UPI_NAME = "LittleDrops";
+const CURRENCY = "INR";
+
+function addRow() {
+    let tbody = document.querySelector("#invoiceTable tbody");
+    let row = tbody.insertRow();
+    row.innerHTML = `
+        <td><input></td>
+        <td><input type="number" value="1" oninput="calculate()"></td>
+        <td><input type="number" value="0" oninput="calculate()"></td>
+        <td class="amount">0.00</td>
+        <td><button onclick="removeRow(this)">✖</button></td>
+    `;
+}
+
+function removeRow(btn) {
+    btn.closest("tr").remove();
+    calculate();
+}
+
+function generateUPIQR(amount) {
+    let note = "Invoice Payment";
+    let upiURL = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${amount}&cu=${CURRENCY}&tn=${encodeURIComponent(note)}`;
+    let qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiURL)}`;
+    document.getElementById("upiQR").src = qrURL;
+    document.getElementById("upiIdText").innerText = UPI_ID;
+    document.getElementById("upiNameText").innerText = UPI_NAME;
+}
+
+function calculate() {
+    let rows = document.querySelectorAll("#invoiceTable tbody tr");
+    let subtotal = 0;
+
+    rows.forEach(row => {
+        let qty = row.cells[1].querySelector("input").value || 0;
+        let rate = row.cells[2].querySelector("input").value || 0;
+        let amount = qty * rate;
+        row.querySelector(".amount").innerText = amount.toFixed(2);
+        subtotal += amount;
+    });
+
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+
+    let tax = document.getElementById("tax").value || 0;
+    let grand = subtotal + (subtotal * tax / 100);
+    document.getElementById("grand").innerText = grand.toFixed(2);
+
+    generateUPIQR(grand.toFixed(2));
+}
+</script>
+
+</body>
+</html>
